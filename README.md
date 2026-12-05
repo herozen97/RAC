@@ -1,8 +1,7 @@
 # RAC: Robust Additive Correction
 
 Research implementation for **RAC: Robust Additive Correction for Traffic
-Forecasting under Temporal Distribution Shift** (AAAI-27), by Zongyuan Huang,
-Jinming Yang, Weipeng Wang, Yaohui Jin, and Yanyan Xu.
+Forecasting under Temporal Distribution Shift**.
 
 RAC adds a learned residual prediction to a base traffic forecast. The backbone
 branch produces the base forecast and a reconstruction residual representation.
