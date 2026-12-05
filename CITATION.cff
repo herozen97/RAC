@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the RAC paper.
+title: 'RAC: Robust Additive Correction for Traffic Forecasting under Temporal Distribution Shift'
+type: software
+version: 0.1.0
+repository-code: 'https://github.com/herozen97/RAC'
+authors:
+  - given-names: Zongyuan
+    family-names: Huang
+  - given-names: Jinming
+    family-names: Yang
+  - given-names: Weipeng
+    family-names: Wang
+  - given-names: Yaohui
+    family-names: Jin
+  - given-names: Yanyan
+    family-names: Xu
+preferred-citation:
+  type: conference-paper
+  title: 'RAC: Robust Additive Correction for Traffic Forecasting under Temporal Distribution Shift'
+  authors:
+    - given-names: Zongyuan
+      family-names: Huang
+    - given-names: Jinming
+      family-names: Yang
+    - given-names: Weipeng
+      family-names: Wang
+    - given-names: Yaohui
+      family-names: Jin
+    - given-names: Yanyan
+      family-names: Xu
+  conference:
+    name: AAAI-27
+  year: 2027

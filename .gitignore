@@ -1,0 +1,50 @@
+# Local environments and tooling
+.DS_Store
+._*
+__MACOSX/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Builds and local releases
+build/
+dist/
+*.egg-info/
+/releases/
+
+# Raw data, generated packs, and run artifacts stay local
+/data/
+/outputs/
+/raw/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.csv
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.gz
+*.log
+
+# Credentials and environment overrides
+.env
+.env.*
+.kaggle/
+kaggle.json
+*.pem
+*.key

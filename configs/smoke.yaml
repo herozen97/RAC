@@ -1,0 +1,13 @@
+# Small synthetic fixture only. Not used to produce research results.
+subset: sd
+scenario: s_clean
+epochs: 1
+batch_size: 8
+num_layer: 1
+model_dim: 8
+prompt_dim: 4
+fit_hidden: 16
+feat_dim: 8
+core: 4
+head: 2
+hid_dim: 16

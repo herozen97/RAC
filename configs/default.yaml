@@ -1,0 +1,22 @@
+# Starting configuration for RAC; see docs/REPRODUCIBILITY.md for scope.
+subset: sd
+scenario: s_clean
+epochs: 50
+batch_size: 48
+seed: 42
+lrate: 0.002
+wdecay: 1.0e-5
+clip_grad_value: 5.0
+g_init: 0.35
+balance_w: 0.005
+fit_hidden: 128
+feat_dim: 64
+seq_len: 12
+horizon: 12
+num_layer: 4
+model_dim: 64
+prompt_dim: 32
+kernel_size: 3
+hid_dim: 256
+core: 16
+head: 8

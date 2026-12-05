@@ -1,0 +1,53 @@
+name: CPU checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.15,<3'
+          python -m pip install '.[dev,prep]'
+          python -m pip check
+      - name: Lint and test
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+          python -m pytest -q
+      - name: Check source and wheel distributions
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Smoke test the installed wheel outside the checkout
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          python "$GITHUB_WORKSPACE/scripts/make_toy_pack.py" --data-root data/toy
+          python -m rac.data.check --data-root data/toy
+          python -m rac.train --config "$GITHUB_WORKSPACE/configs/smoke.yaml" \
+            --data-root data/toy --device cpu --output-dir outputs/smoke
+          python -m rac.eval --ckpt outputs/smoke/best.pt --data-root data/toy --device cpu

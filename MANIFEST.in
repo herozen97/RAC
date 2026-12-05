@@ -1,0 +1,8 @@
+include CITATION.cff CITATIONS.bib
+recursive-include configs *.yaml
+recursive-include docs *.md
+recursive-include scripts *.py
+recursive-include tests *.py
+exclude .gitignore .gitattributes
+prune outputs
+prune releases
